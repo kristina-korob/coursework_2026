@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник настроения</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Дневник настроения</h1>
+
+        <!-- Добавление / редактирование записи -->
+        <div class="input-section">
+            <h2 id="formTitle">Добавить запись</h2>
+            <form id="moodForm">
+                <input type="hidden" id="editId">
+                <div class="form-row">
+                    <label>
+                        Дата:
+                        <input type="date" id="entryDate" required>
+                    </label>
+                    <label>
+                        Настроение (1–5):
+                        <select id="mood" required>
+                            <option value="" disabled selected>Выберите оценку...</option>
+                            <option value="5">5 — Отличное</option>
+                            <option value="4">4 — Хорошее</option>
+                            <option value="3">3 — Нейтральное</option>
+                            <option value="2">2 — Плохое</option>
+                            <option value="1">1 — Очень плохое</option>
+                        </select>
+                    </label>
+                </div>
+                <label>
+                    Заметка (до 200 символов):
+                    <textarea id="note" maxlength="200" placeholder="Опишите события или мысли за день..."></textarea>
+                </label>
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn">Добавить</button>
+                    <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Отменить редактирование</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Интерактивный календарь -->
+        <div class="calendar-section">
+            <h2>Календарь настроения</h2>
+            <div class="calendar-controls">
+                <button type="button" id="prevMonthBtn">&larr; Пред.</button>
+                <span id="calendarMonthYear"></span>
+                <button type="button" id="nextMonthBtn">След. &rarr;</button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Пн</div>
+                <div>Вт</div>
+                <div>Ср</div>
+                <div>Чт</div>
+                <div>Пт</div>
+                <div>Сб</div>
+                <div>Вс</div>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+            <div id="calendarDayDetails" class="calendar-details hidden"></div>
+        </div>
+
+        <!-- История записей, фильтрация и сортировка -->
+        <div class="history-section" id="history-section">
+            <h2>История записей</h2>
+            <div class="filters-panel">
+                <div class="filter-group">
+                    <label>С даты:
+                        <input type="date" id="startDate">
+                    </label>
+                    <label>По дату:
+                        <input type="date" id="endDate">
+                    </label>
+                </div>
+                <div class="filter-group">
+                    <label>Настроение:
+                        <select id="moodFilter">
+                            <option value="all">Все категории</option>
+                            <option value="5">5 — Отличное</option>
+                            <option value="4">4 — Хорошее</option>
+                            <option value="3">3 — Нейтральное</option>
+                            <option value="2">2 — Плохое</option>
+                            <option value="1">1 — Очень плохое</option>
+                        </select>
+                    </label>
+                    <label>Сортировка:
+                        <select id="sortSelect">
+                            <option value="date-desc">Сначала новые</option>
+                            <option value="date-asc">Сначала старые</option>
+                            <option value="mood-desc">По настроению (сначала лучшее)</option>
+                            <option value="mood-asc">По настроению (сначала худшее)</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="filter-buttons">
+                    <button type="button" id="filterBtn">Применить</button>
+                    <button type="button" id="showAllBtn" class="btn-secondary">Сбросить фильтры</button>
+                </div>
+            </div>
+            <ul id="historyList"></ul>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-section">
+            <h2>Статистика</h2>
+            <div id="stats" class="stats-grid"></div>
+        </div>
+
+        <!-- Графики -->
+        <div class="chart-section" id="chart-section">
+            <h2>Аналитика и графики</h2>
+            <div class="charts-wrapper">
+                <div class="chart-box">
+                    <h3>Динамика настроения</h3>
+                    <canvas id="moodChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Распределение эмоций</h3>
+                    <canvas id="moodPieChart"></canvas>
+                </div>
+            </div>
+            <p id="noChartDataMsg" class="empty-msg hidden">Нет данных для построения графиков</p>
+        </div>
+
+        <!-- Управление данными -->
+        <div class="controls" id="controls">
+            <button type="button" id="clearData" class="btn-danger">Очистить все данные</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
