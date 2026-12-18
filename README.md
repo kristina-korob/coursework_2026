@@ -1,4 +1,4 @@
-<h1 align="center">Здравствуйте, я Коробейникова Кристина <img src="https://github.com" height="32"/></h1>
+<h1 align="center">Здравствуйте, я Коробейникова Кристина </h1>
 <h3 align="center">Группа: 01.24ИСИП-9оф</h3>
 
 <p align="center">
